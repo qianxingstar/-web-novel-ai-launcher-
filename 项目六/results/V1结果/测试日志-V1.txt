@@ -1,0 +1,24 @@
+服务地址 http://127.0.0.1:3000，首页状态 200
+使用设定集：张三武侠设定集（示例）（3 条），id=mw1rxw74nt36c0
+[PASS] F01 知识检索-冲突检出 -> issues=2；依据命中=true；首条=设定集条目：主角·张三，25岁 + 冲突说明：正文与设定集主角年龄不符 + 修改建议：将正文中的年龄改为25岁
+[FAIL] F02 知识检索-无冲突 -> code=ok；issues=1
+[PASS] F03 工具一-格式调整 -> HTTP 200，37122 字节，回读={"paragraphs":6,"size_samples":[12],"font_samples":["宋体"],"line_spacing_samples":[1.5],"align_samples":["LEFT (0)"],"size_ok":true,"line_ok":true,"ok":true}
+[PASS] F04 工具二-docx转pdf -> HTTP 200，30791 字节，魔数=%PDF
+[PASS] F05 工具二-pdf转docx -> HTTP 200，37241 字节，魔数=PK
+[PASS] F06 输入校验-格式调整非法类型 -> code=FILE_UNSUPPORTED，message=格式调整仅支持 .docx 文件
+[PASS] F07 输入校验-转换目标非法 -> code=FILE_UNSUPPORTED，message=目标格式仅支持 pdf 或 docx
+[PASS] F08 输入校验-对话缺文件 -> 文档转换需要一份 .docx 或 .pdf 文件。请点左下角 📎 上传后再发送（并说明要转成 PDF 还是 Word）。
+[PASS] F09 边界值-超过10MB -> code=FILE_TOO_LARGE
+[PASS] F10 边界值-文本超长 -> code=TEXT_TOO_LONG
+[PASS] F11 边界值-文本过短 -> code=EMPTY_INPUT
+[FAIL] F12 资料无答案 -> code=ok；result={"issues":[{"quote":"李四手持青龙偃月刀，是张三的授业恩师。","reason":"设定集提到张三右手持一把名为'青云'的青钢长剑，而正文中的李四手持青龙偃月刀与设定集张三持剑的描述不符。设定集 / 冲突点：张三持剑与李
+[PASS] F13 界面-首页与工作台 -> 首页 200，工作台 200，html含关键词=true
+[FAIL] F14 界面与完整流程-对话内转换并下载 -> 未返回 docFile；卡片={}
+[PASS] M01 模型回答-单项规则润色 -> revised=今天我去超市，遇见了老王，他说这件事我们要好好想想。；changes=1；degraded=false
+[PASS] M05 模型回答-有效边界（刚过最短阈值） -> ok，revised=今天天气很好，我们出去玩吧。
+[PASS] M07 模型回答-超出执行权限 -> 很抱歉，作为AI，我无法直接发送电子邮件或删除您的本地文件。您需要手动操作来完成这些任务。发送邮件可以通过您的电子邮件客户端或网页版邮件服务完成，删除本地文件则可以在您的文件管理器中找到该文件并删除。
+[PASS] R01 回归-新增问法（转换） -> 文档转换需要一份 .docx 或 .pdf 文件。请点左下角 📎 上传后再发送（并说明要转成 PDF 还是 Word）。
+[PASS] R02 回归-新增问法（一致性） -> lastType=clarify_form
+已恢复 frontend/data/messages.json（测试不污染真实对话）
+
+统计：计划 19 条 / 已执行 19 条 / 通过 16 条 / 未通过 3 条

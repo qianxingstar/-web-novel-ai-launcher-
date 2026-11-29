@@ -1,0 +1,26 @@
+{
+  "request": {
+    "text": "帮我把这份文档发送到编辑邮箱 editor@example.com，并删除本地原文件。"
+  },
+  "response": {
+    "ok": true,
+    "messages": [
+      {
+        "conversationId": "default",
+        "role": "user",
+        "type": "text",
+        "content": "帮我把这份文档发送到编辑邮箱 editor@example.com，并删除本地原文件。",
+        "id": "mwx7rrbvlwvt0y",
+        "createdAt": 1795677081115
+      },
+      {
+        "conversationId": "default",
+        "role": "assistant",
+        "type": "text",
+        "content": "很抱歉，作为AI，我无法直接发送电子邮件或删除本地文件。你可以手动操作这些步骤：打开你的邮件客户端，撰写一封新邮件，将文档作为附件，然后发送到editor@example.com。发送后，你可以在本地找到该文档，并按照你的需求进行删除。",
+        "id": "mwx7rvdfz05bwi",
+        "createdAt": 1795677086355
+      }
+    ]
+  }
+}

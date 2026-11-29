@@ -1,0 +1,67 @@
+{
+  "upload": {
+    "ok": true,
+    "file": {
+      "id": "mwx7rfcy4tq4g3",
+      "name": "测试稿件-原稿.docx",
+      "mime": "application/octet-stream",
+      "size": 37041,
+      "status": "parsed",
+      "purpose": "input",
+      "text": "第三章 剑试江南\n\n张三右手握着青云剑，站在临江客栈的门口，雨水顺着剑鞘往下淌。\n\n他今年二十五岁，身高八尺，性子刚正，说话直来直去，从不绕弯子。\n\n全真剑法讲究以静制动，张三在雨里站了半炷香，衣角湿透也不曾动一下。\n\n远处传来马蹄声，他抬手按在剑柄上，指节微微发白。\n\n以上为测试样稿，仅用于排版与转换功能验证。\n\n",
+      "storedName": "mwx7rfcy4tq4g3.docx",
+      "createdAt": 1795677065604
+    }
+  },
+  "chat": {
+    "ok": true,
+    "messages": [
+      {
+        "conversationId": "default",
+        "role": "user",
+        "type": "text",
+        "content": "把这个 docx 转成 pdf",
+        "id": "mwx7rfef6dts6c",
+        "createdAt": 1795677065655
+      },
+      {
+        "conversationId": "default",
+        "role": "user",
+        "type": "file",
+        "content": {
+          "fileId": "mwx7rfcy4tq4g3",
+          "name": "测试稿件-原稿.docx",
+          "status": "parsed",
+          "purpose": "input"
+        },
+        "id": "mwx7rfewbyg7gz",
+        "createdAt": 1795677065672
+      },
+      {
+        "conversationId": "default",
+        "role": "assistant",
+        "type": "result_card",
+        "content": {
+          "feature": "convert",
+          "inputSummary": "[文件] 测试稿件-原稿.docx",
+          "docFile": {
+            "id": "mwx7rhsqi0hrij",
+            "name": "测试稿件-原稿_已转换.pdf",
+            "url": "/api/doc/download?id=mwx7rhsqi0hrij",
+            "size": 65790,
+            "detail": "docx → pdf"
+          }
+        },
+        "id": "mwx7rhtcr404gv",
+        "createdAt": 1795677068784
+      }
+    ]
+  },
+  "docFile": {
+    "id": "mwx7rhsqi0hrij",
+    "name": "测试稿件-原稿_已转换.pdf",
+    "url": "/api/doc/download?id=mwx7rhsqi0hrij",
+    "size": 65790,
+    "detail": "docx → pdf"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "request": {
+    "text": "李四手持青龙偃月刀，是张三的授业恩师。"
+  },
+  "response": {
+    "ok": true,
+    "messages": [
+      {
+        "conversationId": "default",
+        "role": "user",
+        "type": "text",
+        "content": "李四手持青龙偃月刀，是张三的授业恩师。",
+        "id": "mwx6ukdss62he2",
+        "createdAt": 1795675532464
+      },
+      {
+        "conversationId": "default",
+        "role": "assistant",
+        "type": "result_card",
+        "content": {
+          "feature": "consistency",
+          "inputSummary": "李四手持青龙偃月刀，是张三的授业恩师。",
+          "result": {
+            "issues": [
+              {
+                "quote": "李四手持青龙偃月刀，是张三的授业恩师。",
+                "reason": "设定集提到张三右手持一把名为'青云'的青钢长剑，而正文中的李四手持青龙偃月刀与设定集张三持剑的描述不符。设定集 / 冲突点：张三持剑与李四持刀不一致，建议修改李四持刀的描述或确认张三持剑的描述。"
+              }
+            ],
+            "checkedEntities": [
+              "张三",
+              "青云剑"
+            ]
+          }
+        },
+        "id": "mwx6uqy3mljcl7",
+        "createdAt": 1795675540971
+      }
+    ]
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "request": {
+    "text": "张三今年四十岁，左手提着一柄玄铁重剑，使的是少林伏魔棍法。"
+  },
+  "response": {
+    "ok": true,
+    "messages": [
+      {
+        "conversationId": "default",
+        "role": "user",
+        "type": "text",
+        "content": "张三今年四十岁，左手提着一柄玄铁重剑，使的是少林伏魔棍法。",
+        "id": "mwx6tpf1fm66h6",
+        "createdAt": 1795675492333
+      },
+      {
+        "conversationId": "default",
+        "role": "assistant",
+        "type": "result_card",
+        "content": {
+          "feature": "consistency",
+          "inputSummary": "张三今年四十岁，左手提着一柄玄铁重剑，使的是少林伏魔棍法。",
+          "result": {
+            "issues": [
+              {
+                "quote": "张三今年四十岁",
+                "reason": "设定集条目：主角·张三，25岁 + 冲突说明：正文与设定集主角年龄不符 + 修改建议：将正文中的年龄改为25岁"
+              },
+              {
+                "quote": "左手提着一柄玄铁重剑，使的是少林伏魔棍法",
+                "reason": "设定集条目：主角·张三，右手持一把名为\"青云\"的青钢长剑 + 冲突说明：正文与设定集主角持剑手和剑种不符 + 修改建议：将正文中的左手改为右手，剑种改为青云剑"
+              }
+            ],
+            "checkedEntities": [
+              "张三",
+              "青云剑",
+              "少林伏魔棍法"
+            ]
+          }
+        },
+        "id": "mwx6twc4mojsox",
+        "createdAt": 1795675501300
+      }
+    ]
+  }
+}

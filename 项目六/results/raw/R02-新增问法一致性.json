@@ -1,0 +1,39 @@
+{
+  "request": {
+    "text": "帮我检查设定一致性：张三今年四十岁。"
+  },
+  "response": {
+    "ok": true,
+    "messages": [
+      {
+        "conversationId": "default",
+        "role": "user",
+        "type": "text",
+        "content": "帮我检查设定一致性：张三今年四十岁。",
+        "id": "mwx7rvhnxg7qmo",
+        "createdAt": 1795677086507
+      },
+      {
+        "conversationId": "default",
+        "role": "assistant",
+        "type": "clarify_form",
+        "content": {
+          "reason": "no_setting",
+          "settingSets": [
+            {
+              "id": "mw1rxw74nt36c0",
+              "name": "张三武侠设定集（示例）"
+            },
+            {
+              "id": "mw1unjed8jr3ik",
+              "name": "伊芙蕾设定集（设定集）"
+            }
+          ],
+          "text": "帮我检查设定一致性：张三今年四十岁。"
+        },
+        "id": "mwx7rvi5o123vd",
+        "createdAt": 1795677086525
+      }
+    ]
+  }
+}

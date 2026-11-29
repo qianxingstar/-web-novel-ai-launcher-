@@ -1,0 +1,19 @@
+{
+  "request": {
+    "text": "嗯啊那个今天天气很好，我们出去玩吧。"
+  },
+  "response": {
+    "ok": true,
+    "data": {
+      "revised": "今天天气很好，我们出去玩吧。",
+      "changes": [
+        {
+          "type": "口头禅",
+          "original": "嗯啊那个",
+          "fixed": "",
+          "reason": "删除无意义口头禅"
+        }
+      ]
+    }
+  }
+}

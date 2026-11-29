@@ -1,0 +1,41 @@
+{
+  "request": {
+    "text": "张三右手握着青云剑，站在临江客栈门口，雨水顺着剑鞘往下淌。"
+  },
+  "response": {
+    "ok": true,
+    "messages": [
+      {
+        "conversationId": "default",
+        "role": "user",
+        "type": "text",
+        "content": "张三右手握着青云剑，站在临江客栈门口，雨水顺着剑鞘往下淌。",
+        "id": "mwx6twezp6wiay",
+        "createdAt": 1795675501404
+      },
+      {
+        "conversationId": "default",
+        "role": "assistant",
+        "type": "result_card",
+        "content": {
+          "feature": "consistency",
+          "inputSummary": "张三右手握着青云剑，站在临江客栈门口，雨水顺着剑鞘往下淌。",
+          "result": {
+            "issues": [
+              {
+                "quote": "张三右手握着青云剑，站在临江客栈门口，雨水顺着剑鞘往下淌。",
+                "reason": "设定集提到主角张三右手持剑，但正文描述中未提及左手或双持情况，可能存在逻辑冲突。建议明确说明张三是否为右手持剑，或补充左手持剑的描述。"
+              }
+            ],
+            "checkedEntities": [
+              "张三",
+              "青云剑"
+            ]
+          }
+        },
+        "id": "mwx6u0yltmz16a",
+        "createdAt": 1795675507293
+      }
+    ]
+  }
+}

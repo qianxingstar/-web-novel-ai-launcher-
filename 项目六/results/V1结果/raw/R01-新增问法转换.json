@@ -1,0 +1,26 @@
+{
+  "request": {
+    "text": "把这份 word 转换一下，输出 PDF"
+  },
+  "response": {
+    "ok": true,
+    "messages": [
+      {
+        "conversationId": "default",
+        "role": "user",
+        "type": "text",
+        "content": "把这份 word 转换一下，输出 PDF",
+        "id": "mwx6v74aphf0f7",
+        "createdAt": 1795675561930
+      },
+      {
+        "conversationId": "default",
+        "role": "assistant",
+        "type": "text",
+        "content": "文档转换需要一份 .docx 或 .pdf 文件。请点左下角 📎 上传后再发送（并说明要转成 PDF 还是 Word）。",
+        "id": "mwx6v77obcpglk",
+        "createdAt": 1795675562052
+      }
+    ]
+  }
+}
