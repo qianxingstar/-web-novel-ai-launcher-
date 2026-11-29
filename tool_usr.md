@@ -272,7 +272,7 @@
 
 ## 六、数据存储（lib/store.ts）
 
-所有数据以 JSON 文件形式持久化到 `frontend/data/` 目录：
+所有数据以 JSON 文件形式持久化到 `webapp/data/` 目录：
 
 | 文件 | 内容 |
 |---|---|

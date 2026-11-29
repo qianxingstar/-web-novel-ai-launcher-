@@ -1,7 +1,7 @@
-"""WebNovel AI Assistant - one-click launcher.
+﻿"""WebNovel AI Assistant - one-click launcher.
 
 Doube-click the generated .exe to:
-  1. Change into frontend/ dir
+  1. Change into webapp/ dir (the full-stack Next.js app)
   2. Check Node.js is installed
   3. npm install on first run
   4. Kill any leftover dev server on port 3000
@@ -22,21 +22,33 @@ from pathlib import Path
 
 
 # When frozen by PyInstaller, sys.executable points to the .exe file itself.
-# Project root = the directory that contains frontend/package.json (auto-found by walking up).
-def _find_frontend_dir() -> Path:
+# App dir = the folder containing package.json (the Next.js full-stack app, named webapp/).
+APP_DIR_NAME = "webapp"
+
+
+def _find_app_dir() -> Path:
     if getattr(sys, "frozen", False):
         start = Path(sys.executable).parent
     else:
         start = Path(__file__).resolve().parent
-    # Walk up (max 6 levels) looking for a sibling/child named "frontend" with package.json
+    # Walk up (max 6 levels) looking for a child folder with package.json
     for candidate in [start] + list(start.parents[:6]):
-        fe = candidate / "frontend"
-        if (fe / "package.json").exists():
-            return fe
-    return start / "frontend"  # fallback: same dir as exe / script
+        for name in (APP_DIR_NAME, "frontend"):
+            d = candidate / name
+            if (d / "package.json").exists():
+                return d
+    # Fallback: any sub-folder that looks like a Next.js app
+    try:
+        for d in start.iterdir():
+            if d.is_dir() and (d / "package.json").exists():
+                return d
+    except OSError:
+        pass
+    return start / APP_DIR_NAME
 
-FRONTEND_DIR = _find_frontend_dir()
-EXE_DIR = FRONTEND_DIR.parent
+
+APP_DIR = _find_app_dir()
+EXE_DIR = APP_DIR.parent
 
 
 def log(msg: str) -> None:
@@ -79,7 +91,7 @@ def wait_for_http(path: str = "/chat", port: int = 3000, timeout: int = 90) -> b
 
 def detect_api_key() -> bool:
     for name in (".env.local", ".env"):
-        f = FRONTEND_DIR / name
+        f = APP_DIR / name
         if f.exists():
             for line in f.read_text(encoding="utf-8", errors="ignore").splitlines():
                 if line.startswith("ZHIPU_API_KEY=") and "=".join(line.split("=")[1:]).strip().strip('"').strip("'"):
@@ -101,17 +113,17 @@ def main() -> None:
         sys.exit(1)
     print(f"[OK] Found node  ({node})")
 
-    if not FRONTEND_DIR.exists():
-        print(f"[ERROR] frontend/ folder not found at {FRONTEND_DIR}")
+    if not APP_DIR.exists():
+        print(f"[ERROR] webapp/ folder not found at {APP_DIR}")
         input("\nPress Enter to exit...")
         sys.exit(1)
 
     # First run: npm install
-    if not (FRONTEND_DIR / "node_modules").exists():
+    if not (APP_DIR / "node_modules").exists():
         print("[SETUP] First run — installing dependencies (1-3 min)...")
         r = subprocess.run(
             ["npm.cmd", "install"],
-            cwd=str(FRONTEND_DIR),
+            cwd=str(APP_DIR),
             shell=False,
         )
         if r.returncode != 0:
@@ -124,7 +136,7 @@ def main() -> None:
         print("[READY] API key detected — real model calls enabled")
     else:
         print("[NOTE] No API key — features will use local rule-based fallback")
-        print("       To enable real calls, create frontend/.env.local with ZHIPU_API_KEY=...")
+        print("       To enable real calls, create webapp/.env.local with ZHIPU_API_KEY=...")
 
     # Kill leftover dev server
     if port_in_use():
@@ -142,12 +154,12 @@ def main() -> None:
             print(f"  cleanup failed ({e}) — continuing anyway")
 
     # Start dev server (keep this process alive)
-    print("\n[START] Running `npm run dev` in frontend/ ...")
+    print("\n[START] Running `npm run dev` in webapp/ ...")
     print("         Waiting for http://localhost:3000/chat to become ready...\n")
 
     dev = subprocess.Popen(
         ["npm.cmd", "run", "dev"],
-        cwd=str(FRONTEND_DIR),
+        cwd=str(APP_DIR),
         shell=False,
     )
 

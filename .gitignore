@@ -1,0 +1,41 @@
+# ===== 依赖与构建产物（体积大、可重新生成）=====
+webapp/node_modules/
+webapp/.next/
+webapp/out/
+webapp/build/
+build/
+dist/
+.venv/
+__pycache__/
+*.py[cod]
+
+# ===== 密钥与本地配置：任何情况下都不要提交 =====
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets.json
+
+# ===== 运行时数据与自动生成文件（每次运行都会变化）=====
+webapp/data/
+webapp/next-env.d.ts
+webapp/AGENTS.md
+*.tsbuildinfo
+
+# ===== 可执行文件：留在本地双击使用，不进版本库；需要时用 .spec 重新打包 =====
+*.exe
+*.msi
+
+# ===== 测试目录：整体可删除，不进版本库 =====
+tests/
+
+# ===== IDE / 系统 / 临时日志 =====
+.idea/
+.vscode/
+*.log
+*.tmp
+*.bak
+Thumbs.db
+.DS_Store
